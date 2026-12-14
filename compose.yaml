@@ -1,0 +1,21 @@
+name: gittrace
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${GITTRACE_DB_NAME:-gittrace}
+      POSTGRES_USER: ${GITTRACE_DB_USER:-gittrace}
+      POSTGRES_PASSWORD: ${GITTRACE_DB_PASSWORD:-gittrace_dev}
+    ports:
+      - "127.0.0.1:${GITTRACE_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres-data:

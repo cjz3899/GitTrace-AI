@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: gittrace
+  datasource:
+    url: ${GITTRACE_DB_URL:jdbc:postgresql://127.0.0.1:${GITTRACE_DB_PORT:5432}/${GITTRACE_DB_NAME:gittrace}}
+    username: ${GITTRACE_DB_USER:gittrace}
+    password: ${GITTRACE_DB_PASSWORD:gittrace_dev}
+  flyway:
+    default-schema: public
+
+server:
+  address: 127.0.0.1
+  port: ${GITTRACE_HTTP_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
