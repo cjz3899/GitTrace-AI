@@ -11,9 +11,23 @@ spring:
 server:
   address: 127.0.0.1
   port: ${GITTRACE_HTTP_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: ${GITTRACE_SECURE_COOKIE:false}
 
 management:
   endpoints:
     web:
       exposure:
         include: health
+
+gittrace:
+  api:
+    admin-token: ${GITTRACE_ADMIN_TOKEN:}
+  git:
+    storage-directory: ${GITTRACE_GIT_STORAGE:./.gittrace/repositories}
+    import-directory: ${GITTRACE_GIT_IMPORT_ROOT:}
+    github-enabled: ${GITTRACE_GITHUB_ENABLED:false}
